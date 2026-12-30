@@ -97,9 +97,11 @@ export default function App() {
   async function refreshAll() {
     try {
       const [list, s] = await Promise.all([api.listDocuments(), api.stats()]);
-      setDocs(list);
-      setStats(s);
+      setDocs(Array.isArray(list) ? list : []);
+      setStats(s && typeof s === "object" ? s : null);
     } catch (err) {
+      setDocs([]);
+      setStats(null);
       setError(err.message);
     }
   }

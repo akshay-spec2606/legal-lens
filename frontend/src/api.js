@@ -7,7 +7,11 @@ function apiUrl(path) {
 async function request(url, options) {
   const res = await fetch(apiUrl(url), options);
   if (res.status === 204) return null;
-  const json = await res.json().catch(() => null);
+
+  const contentType = res.headers.get("content-type") || "";
+  const isJson = contentType.includes("application/json");
+  const json = isJson ? await res.json().catch(() => null) : null;
+
   if (!res.ok) {
     const msg =
       json && typeof json.detail === "string"
@@ -15,6 +19,13 @@ async function request(url, options) {
         : "Request failed. Check that the backend is running.";
     throw new Error(msg);
   }
+
+  if (!isJson || json === null) {
+    throw new Error(
+      "Backend API is not connected yet. Set VITE_API_BASE in Vercel Environment Variables to your deployed FastAPI backend URL."
+    );
+  }
+
   return json;
 }
 
