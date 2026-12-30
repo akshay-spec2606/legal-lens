@@ -28,4 +28,13 @@ Frontend (Node 20.19+), in a second terminal:
 
 Optional: copy `backend/.env.example` to `backend/.env` and set `GEMINI_API_KEY` to upgrade from offline RAG/rules/templates to live **Gemini (`gemini-helium`)** reasoning, multilingual replies, and audio transcription.
 
+## Deployment (Vercel + Render/Docker)
+
+1. **Frontend on Vercel**:
+   - Import this GitHub repo directly—root [vercel.json](vercel.json) automatically builds `frontend/` and serves `frontend/dist` with SPA routing (avoiding `404 NOT_FOUND`).
+   - Once the backend is deployed, add the environment variable `VITE_API_BASE` (e.g., `https://legallens-backend.onrender.com`) in Vercel → **Settings → Environment Variables**, then redeploy.
+2. **Backend on Render (or any Docker host)**:
+   - Connect the same repo as a **Blueprint** using [render.yaml](render.yaml) (or deploy `backend/` via [backend/Dockerfile](backend/Dockerfile)).
+   - Optionally set `GEMINI_API_KEY` and restrict `ALLOWED_ORIGINS` to your Vercel domain.
+
 API docs: http://127.0.0.1:8000/docs

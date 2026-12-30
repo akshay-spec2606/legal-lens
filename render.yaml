@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: legallens-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./data/legallens.db
+      - key: UPLOAD_DIR
+        value: ./data/uploads
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-helium
+      - key: ALLOWED_ORIGINS
+        value: "*"

@@ -1,5 +1,11 @@
+const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/+$/, "");
+
+function apiUrl(path) {
+  return `${API_BASE}${path}`;
+}
+
 async function request(url, options) {
-  const res = await fetch(url, options);
+  const res = await fetch(apiUrl(url), options);
   if (res.status === 204) return null;
   const json = await res.json().catch(() => null);
   if (!res.ok) {
@@ -42,8 +48,8 @@ export const api = {
     request(`/api/documents/${encodeURIComponent(id)}/correct`, { method: "POST" }),
   verifyHash: (id) =>
     request(`/api/documents/${encodeURIComponent(id)}/verify-hash`, { method: "POST" }),
-  reportUrl: (id) => `/api/documents/${encodeURIComponent(id)}/report`,
-  downloadDocxUrl: (id) => `/api/documents/${encodeURIComponent(id)}/download-docx`,
+  reportUrl: (id) => apiUrl(`/api/documents/${encodeURIComponent(id)}/report`),
+  downloadDocxUrl: (id) => apiUrl(`/api/documents/${encodeURIComponent(id)}/download-docx`),
 
   getLegalSources: (q = "", domain = "all", jurisdiction = "all") => {
     const params = new URLSearchParams();
@@ -71,7 +77,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   exportTemplateDocx: async (payload) => {
-    const res = await fetch("/api/templates/export-docx", {
+    const res = await fetch(apiUrl("/api/templates/export-docx"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
