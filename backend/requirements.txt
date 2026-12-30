@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+python-multipart
+pymupdf
+python-docx
+reportlab
+google-genai>=3.8.0
+rapidocr-onnxruntime
+pillow
+pytesseract
+pytest
+httpx
